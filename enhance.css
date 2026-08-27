@@ -1394,3 +1394,29 @@ nav .nav-link::after{height:2px}
 .release-notes li::before{content:'';position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:rgba(0,200,255,.5)}
 .release-notes li b{color:#e8f4ff;font-weight:600;margin-right:4px}
 @media(max-width:768px){.release-notes{margin:12px auto 0;padding:16px 18px}.release-notes li{font-size:12px;line-height:1.7}}
+
+/* ═══════════════════════════════════════════ */
+/* UI 打磨第2轮 (2026-08-27 全站审阅修复)       */
+/* ═══════════════════════════════════════════ */
+
+/* #1 客户评价: 第3张卡横跨整行, 消除 2+1 布局右下角孤悬空缺 */
+.testimonials .testimonial:last-child{
+  grid-column:1/-1;
+}
+.testimonials .testimonial:last-child .q{
+  font-size:clamp(.95rem,1.05rem,1.15rem);
+}
+
+/* #2 工具卡标题: 单行不换行, 避免「远程一对一精调」等标题掉行 */
+.tool-name{
+  white-space:nowrap;
+}
+
+/* #3 FAQ 展开答案: 半透明深色底 + 模糊, 提高被背景光晕覆盖时的可读性 */
+.faq-item.open p{
+  background:rgba(3,6,9,.78);
+  border-radius:10px;
+  padding:14px 16px;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+}
