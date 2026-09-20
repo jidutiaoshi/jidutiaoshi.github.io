@@ -1,0 +1,11 @@
+# Keep internal notes and development dependencies out of the Pages output.
+# This does not remove files from the public Git repository or its history.
+exclude:
+  - CLAUDE.md
+  - AGENTS.md
+  - findings.md
+  - progress.md
+  - task_plan.md
+  - node_modules
+  - package.json
+  - package-lock.json
