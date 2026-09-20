@@ -14,6 +14,7 @@ const publicFiles = [
   'case-shot-1.jpg', 'case-shot-2.jpg', 'case-thermal.jpg', 'hero-shot.webp',
   'jiduLOGO-192.png', 'jiduLOGO-400.png', 'jiduLOGO-512.png', 'jiduLOGO-80.png',
   'logo-nav.png', 'qrcode-contact.png', 'qrcode-gongzhonghao.jpg',
+  'LDR_LLL1_0.png', 'third-party-notices.txt',
 ];
 const tracked = new Set(execFileSync('git', ['ls-files', '-z'], {
   cwd: root, encoding: 'utf8',
@@ -24,6 +25,13 @@ if (!fonts.includes('fonts/fonts.css') || fonts.length < 2) {
   throw new Error('Expected tracked font stylesheet and font assets.');
 }
 const files = [...publicFiles, ...fonts];
+const isolationSource = '_preview/analytics-isolation.js';
+const isolationOutput = 'preview-analytics-isolation.js';
+if (!tracked.has(isolationSource)
+  || !fs.lstatSync(path.join(root, isolationSource)).isFile()
+  || fs.lstatSync(path.join(root, isolationSource)).isSymbolicLink()) {
+  throw new Error('Expected a tracked, regular preview isolation script.');
+}
 for (const file of files) {
   if (!tracked.has(file)) throw new Error(`Not a tracked public file: ${file}`);
   const stat = fs.lstatSync(path.join(root, file));
@@ -42,14 +50,26 @@ for (const file of files) {
   const destination = path.join(output, file);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(path.join(root, file), destination);
+  if (file.endsWith('.html')) {
+    const html = fs.readFileSync(destination, 'utf8');
+    const heads = [...html.matchAll(/<head\b[^>]*>/gi)];
+    if (heads.length !== 1 || html.includes(isolationOutput)) {
+      throw new Error(`Unexpected preview HTML structure: ${file}`);
+    }
+    // Only add an external reference in generated output; never rewrite inline code.
+    const withIsolation = html.replace(/<head\b[^>]*>/i,
+      head => `${head}\n<script src="/${isolationOutput}"></script>\n`);
+    fs.writeFileSync(destination, withIsolation);
+  }
 }
+fs.copyFileSync(path.join(root, isolationSource), path.join(output, isolationOutput));
 // The test site is public, but must not compete with the real site's search listing.
 fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 fs.writeFileSync(path.join(output, '_headers'),
   '/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n');
 
 // Verify the output against an explicit allowlist, not a list of guessed secrets.
-const expected = new Set([...files, 'robots.txt', '_headers']);
+const expected = new Set([...files, isolationOutput, 'robots.txt', '_headers']);
 let count = 0;
 function verify(directory, prefix = '') {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
