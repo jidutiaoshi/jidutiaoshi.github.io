@@ -6,3 +6,6 @@ package-lock.json
 # 鏈湴 QA 鎴浘涓庢帰閽堣剼鏈紝涓嶈繘 Pages 杈撳嚭
 .check/
 qa-*.png
+
+# 本地作业单，不发布
+cf-robots-guide.html
