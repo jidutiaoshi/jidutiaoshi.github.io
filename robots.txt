@@ -1,5 +1,40 @@
+# JiduOS / jiduos.cn
+#
+# 注意：Cloudflare 后台的「Managed robots.txt」会在本文件之前注入一大段
+# 托管内容，其中对 Baiduspider / Bytespider 写了 Disallow: /（整站封禁）。
+# 那段内容由 Cloudflare 生成，改本文件删不掉它。
+#
+# 根治办法（二选一，都在 Cloudflare 后台）：
+#   A. Security → Bots → 关掉 Managed robots.txt / AI Crawl Control
+#   B. 或在 robots.txt 管理里把 Baiduspider、Bytespider 移出 Disallow 列表
+#
+# 下面显式声明的 Allow 组是兜底：按 RFC 9309，同一 UA 的多个组会合并，
+# 且 Allow 与 Disallow 前缀等长时以 Allow 为准，因此搜索引擎仍可抓取。
+
 User-agent: *
 Allow: /
 Disallow: /404.html
+
+# 搜索引擎必须在白名单里（Cloudflare 托管段把它们封了，这里显式放行）
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-render
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
 
 Sitemap: https://jiduos.cn/sitemap.xml

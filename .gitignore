@@ -2,3 +2,7 @@ node_modules/
 package-lock.json
 *.log
 .DS_Store
+
+# 本地 QA 截图与探针脚本，不进 Pages 输出
+.check/
+qa-*.png
