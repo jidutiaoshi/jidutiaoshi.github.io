@@ -60,7 +60,7 @@
   if (!webglOK || isMobile) return;
 
   var s = document.createElement('script');
-  s.src = '/fluid-jiduos.js?v=3';
+  s.src = '/fluid-jiduos.js?v=4';
   s.onload = function () {
     var F = window.__jiduFluid;
     if (!F || !F.splat) return;
