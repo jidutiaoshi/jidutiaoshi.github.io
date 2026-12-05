@@ -146,7 +146,7 @@ const CASES = [
     }).join('');
     return '<div class="case-card">' + img +
       '<div class="case-card-body">' + badge +
-      '<h3>' + c.title + '</h3>' +
+      '<h2>' + c.title + '</h2>' +
       (specs ? '<div class="case-card-spec">' + specs + '</div>' : '') +
       (data ? '<div class="case-card-data">' + data + '</div>' : '') +
       '<p class="case-card-desc">' + c.desc + '</p></div></div>';

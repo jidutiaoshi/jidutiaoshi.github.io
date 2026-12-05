@@ -1549,3 +1549,293 @@ nav .nav-cta{margin-left:12px}
   .page-hero{padding:76px 16px 26px}
   .breadcrumb{padding:74px 16px 0}
 }
+/* ═══════════════════════════════════════════════════════════
+   L: 亮色主题下 hero 流体背景(canvas 类)不响应 data-theme
+      → 亮色下关闭 WebGL 流体/焦散层，改静态浅色渐变兜底
+   ═══════════════════════════════════════════════════════════ */
+[data-theme="light"] .jd-fluid,
+[data-theme="light"] .jd-caustic,
+[data-theme="light"] .jd-glow,
+[data-theme="light"] .jd-spot{display:none !important}
+[data-theme="light"] body{
+  background:linear-gradient(180deg,#eef4fa 0%,#f5f6f8 38%,#f5f6f8 100%) !important;
+}
+[data-theme="light"] .jd-ring{border-color:rgba(0,120,160,.16)}
+[data-theme="light"] .jd-ring::before{border-color:rgba(0,120,160,.12)}
+[data-theme="light"] .jd-core{opacity:.22;filter:blur(2px)}
+[data-theme="light"] .hero h1 .grad{
+  background:linear-gradient(100deg,#0077a8 0%,#0093c4 35%,#1d6fd8 70%,#5b46c8 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+[data-theme="light"] .page-hero h1{
+  background:linear-gradient(100deg,#0077a8 0%,#0093c4 35%,#1d6fd8 70%,#5b46c8 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+[data-theme="light"] .hero h1 span:not(.grad),
+[data-theme="light"] h1{color:#111}
+[data-theme="light"] .case-card h2 .hl,
+[data-theme="light"] .hl{color:#0077a8}
+[data-theme="light"] .cd-n{color:#0b3d52}
+[data-theme="light"] .cd-n.up{color:#0a5c34}
+[data-theme="light"] .cd-n.hot{color:#8a3a08}
+[data-theme="light"] .hero-badge{background:rgba(0,160,220,.08);border-color:rgba(0,160,220,.22);color:#046e96}
+[data-theme="light"] .hero-badge .dot{background:#046e96}
+[data-theme="light"] .hero-stats .s .n{text-shadow:none !important}
+[data-theme="light"] .hero-stats .s .n.cyan{color:#046e96}
+[data-theme="light"] .hero-stats .s .n.gold{color:#046e96}
+[data-theme="light"] .hero-stats .s .l{color:#41556e}
+[data-theme="light"] .hero .btn-group .btn-ghost{
+  background:rgba(0,150,200,.10) !important;
+  border-color:rgba(0,130,180,.45) !important;
+  color:#046e96 !important;
+}
+[data-theme="light"] .hero .btn-group .btn-ghost:hover{
+  background:rgba(0,150,200,.18) !important;
+  border-color:rgba(0,130,180,.7) !important;
+}
+[data-theme="light"] .hero .btn-group .btn-outline{color:#41556e}
+
+/* ═══════════════════════════════════════════════════════════
+   M: 统计单位与标签重复(100+项 | 项深度优化)→ 去掉重复的 ::after
+   ═══════════════════════════════════════════════════════════ */
+.hero-stats .s:nth-child(1) .n::after,
+.hero-stats .s:nth-child(2) .n::after,
+.hero-stats .s:nth-child(3) .n::after,
+.hero-stats .s:nth-child(4) .n::after,
+.hero-stats .s:nth-child(5) .n::after{content:none !important}
+
+/* ═══════════════════════════════════════════════════════════
+   N: 案例卡标题层级 h3 → h2(整页曾无 H2，SEO 层级违规)
+      内联样式只定义了 .case-card h3，这里补齐 h2 等价样式
+   ═══════════════════════════════════════════════════════════ */
+.case-card h2{
+  color:var(--heading);
+  font-size:19px;
+  font-weight:800;
+  margin-bottom:14px;
+  line-height:1.4;
+  letter-spacing:-.01em;
+}
+.case-card h2 .hl{color:#0cf}
+@media(max-width:640px){
+  .case-card h2{font-size:17px}
+}
+[data-theme="light"] .case-card h2{color:#111}
+
+/* ═══════════════════════════════════════════════════════════
+   O: 移动端字号下限(无障碍) —— 10/11px 提到 12px
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:640px){
+  .case-card-desc,
+  .case-card-spec span,
+  .card .card-sub,
+  .cd-l,
+  .cstat-l,
+  .policy-card li,
+  .footer-social span,
+  .footer-nav a,
+  .footer-copy,
+  .footer-tagline,
+  .extra,
+  .tool-point p,
+  .prebuy-card li,
+  .contact-card p,
+  .cs-tip{font-size:12px !important;line-height:1.65}
+  .section-label{font-size:11px !important;letter-spacing:2px !important}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   P: 触控目标 ≥44px(移动端 nav-link 仅 23px / 主题按钮 30px)
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  nav .nav-link{
+    min-height:44px;
+    padding:12px 16px;
+    display:inline-flex;
+    align-items:center;
+  }
+  .theme-toggle{width:44px;height:44px;font-size:18px}
+  .hamburger{width:44px;height:44px;padding:7px 6px}
+  .mobile-menu .nav-link{
+    min-height:44px;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+  }
+  .back-top{width:46px;height:46px}
+  .case-card-badge{min-height:24px;display:inline-flex;align-items:center}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Q: 对比表横向滚动的可发现性提示(pricing 移动端)
+   ═══════════════════════════════════════════════════════════ */
+.comp-table-wrap{
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.comp-table-wrap::-webkit-scrollbar{height:6px}
+.comp-table-wrap::-webkit-scrollbar-thumb{background:rgba(0,200,255,.3);border-radius:3px}
+@media(max-width:768px){
+  .comp-table-wrap{
+    position:relative;
+    overflow-x:auto !important;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.35),transparent 24px) left/24px 100% no-repeat,
+      linear-gradient(270deg,rgba(0,0,0,.35),transparent 24px) right/24px 100% no-repeat;
+  }
+  [data-theme="light"] .comp-table-wrap{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.08),transparent 24px) left/24px 100% no-repeat,
+      linear-gradient(270deg,rgba(0,0,0,.08),transparent 24px) right/24px 100% no-repeat;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   R: 亮色主题补漏 —— 案例数据色/评价星/价格数字
+   ═══════════════════════════════════════════════════════════ */
+[data-theme="light"] .cd-n{color:#0b3d52}
+[data-theme="light"] .cd-n.hot{color:#8a3a08}
+[data-theme="light"] .cd-n.up{color:#0a5c34}
+[data-theme="light"] .t-stars{color:#a8752a}
+[data-theme="light"] .hero-shot img{
+  border-color:rgba(0,120,160,.22);
+  box-shadow:0 8px 28px rgba(10,40,70,.14),0 0 0 1px rgba(0,120,160,.08);
+}
+[data-theme="light"] .sk-line,[data-theme="light"] .nostrip h3{color:#111}
+
+/* ═══════════════════════════════════════════════════════════
+   S: 移动端字号收口第二轮 —— 实测残留 <12px 的全部类
+   (O 段未覆盖 .section-label/.step-box p/.t-game/.t-plan/
+    .tool-desc/.cs-label/.cstat-l/.case-card-badge)
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  .section-label{font-size:12px !important;letter-spacing:2.5px !important}
+  .steps-wrap .step-box p,
+  .testimonial .t-game,
+  .testimonial .t-plan,
+  .tools-grid .tool-desc,
+  .cs-float .cs-label{font-size:12px !important;line-height:1.6}
+  .case-card-badge{font-size:12px !important;letter-spacing:1.5px;padding:4px 12px}
+  .cases-stats .cstat-l{font-size:12px !important}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   T: 移动端触控目标 —— 品牌 logo 30px / 页脚链接 20px
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  nav a.brand{min-height:44px;display:inline-flex;align-items:center}
+  .footer-nav{gap:0 16px}
+  .footer-nav a{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    padding:12px 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   U: pricing 对比表移动端字号(11px → 12px,表格已在滚动容器内)
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  .comp-table td,.comp-table th,
+  .comp-table td span,.comp-table .no,.comp-table .yes,
+  .comp-table th span,
+  .card .col-basic,.card .col-pro,.card .col-ultra,
+  .card.featured .ribbon,
+  .card .card-sub{font-size:12px !important}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   V: 触控目标补漏 —— 面包屑 / 404 快捷链接 / 页脚导航横向尺寸
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  .breadcrumb a{
+    min-width:44px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin:-12px 0;
+    padding:0 4px;
+  }
+  .nf-links a{
+    min-width:44px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 8px;
+  }
+  .footer-nav a{min-width:44px;justify-content:center}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   W: 桌面端小字收口 —— 实测 <12px 的 10px/11px 辅助文案统一到 12px
+   (.l hero统计标签 / .cd-l 案例数据标签 / .case-card-badge 徽章 /
+    .t-game .t-plan 标签 / .tool-desc / .cs-label / .cc-sub /
+    .footer-tagline / .ribbon / .case-card-spec span / 价格表 span)
+   ═══════════════════════════════════════════════════════════ */
+.hero-stats .s .l{font-size:12px !important;letter-spacing:2px !important}
+.cd-l,.case-card-badge,.t-game,.t-plan,.tool-desc,.cs-label,.cc-sub,
+.footer-tagline,.ribbon,.case-card-spec span{font-size:12px !important}
+.case-card-spec{flex-wrap:wrap;gap:6px}
+.card .card-price span,.card .card-price small{font-size:12px !important}
+.comp-table th.col-basic span,
+.comp-table th.col-pro span,
+.comp-table th.col-ultra span,
+.footer .links span,
+.footer .links span span,
+footer .links,
+footer .links span,
+footer .links span span{font-size:12px !important}
+[data-theme="light"] .footer .links span{color:#33445c}
+
+/* ═══════════════════════════════════════════════════════════
+   X: 修正 hero 流体层压住正文(线上事故级)
+   根因:hero-fluid.js 注入 .jd-caustic / .jd-glow / .jd-spot
+   原 z-index 分别为 1 / 1 / 2,而 section(.hero) 也是 z-index:1,
+   DOM 靠后的 canvas/div 因此盖在 hero 之上。screen 混合 + 动画
+   周期亮度可达整屏白,实测首屏平均亮度在 31↔105 间摆动,
+   文字被青色漩涡吞掉(对比度跌到不可读)。压到 hero 之下即可。
+   ═══════════════════════════════════════════════════════════ */
+.jd-caustic,.jd-glow,.jd-spot{z-index:0 !important}
+.jd-fluid{z-index:0 !important}
+.hero,.page-hero{position:relative;z-index:1}
+body > section,body > footer{position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════════════════════
+   Y: hero 流体入场淡入 + 压暗
+   实测(1440x900 首屏中部平均亮度,600ms 采样):线上与本地一致
+   为 17 → 128 → 99 → 69 → 48 → 42 → 38 —— 加载后约 1.8s 内
+   流体初始化产生一次高亮漩涡爆发,正好压在大标题与副标题上。
+   淡入 + 收到 .72 透明度,让入场不再闪、常态更克制。
+   ═══════════════════════════════════════════════════════════ */
+.jd-fluid{
+  opacity:.72;
+  animation:jdFluidIn 1.8s ease-out both;
+}
+@keyframes jdFluidIn{
+  from{opacity:0}
+  to{opacity:.72}
+}
+.jd-caustic{opacity:.12 !important}
+@media(prefers-reduced-motion:reduce){
+  .jd-fluid{animation:none;opacity:.72}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Z: contact 卡片标题 h3→h2 后的样式继承(内联只写了 h3)
+   ═══════════════════════════════════════════════════════════ */
+.contact-card h2,
+.contact-card-new h2{
+  color:var(--heading);
+  font-size:17px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:10px;
+  line-height:1.4;
+}
+[data-theme="light"] .contact-card h2,
+[data-theme="light"] .contact-card-new h2{color:#111}
