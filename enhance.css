@@ -1839,3 +1839,20 @@ body > section,body > footer{position:relative;z-index:1}
 }
 [data-theme="light"] .contact-card h2,
 [data-theme="light"] .contact-card-new h2{color:#111}
+/* ═══════════════════════════════════════════════════════════
+   AA: 亮色主题下青色大数字对比度不足(#0cf on #f5f6f8 ≈1.6:1)
+   ═══════════════════════════════════════════════════════════ */
+[data-theme="light"] .hero-stats .s .n,
+[data-theme="light"] .hero-stats .s .n.cyan,
+[data-theme="light"] .hero-stats .s .n.gold,
+[data-theme="light"] .cases-stats .cstat-n,
+[data-theme="light"] .cases-stats .cstat-n.gold{
+  color:#0a6b92 !important;
+  text-shadow:none !important;
+}
+[data-theme="light"] .hero-stats .s .n::after{
+  color:#5a7d92 !important;
+  opacity:1 !important;
+}
+[data-theme="light"] .hero-stats .s .l,
+[data-theme="light"] .cases-stats .cstat-l{color:#465a6e !important}
