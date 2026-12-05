@@ -1420,3 +1420,132 @@ nav .nav-link::after{height:2px}
   -webkit-backdrop-filter:blur(4px);
   backdrop-filter:blur(4px);
 }
+/* ── 2026-12-06 视觉打磨 A: 子页面首屏收紧,让卡片进首屏 ── */
+.page-hero{
+  min-height:0;
+  padding:104px 24px 40px;
+  justify-content:flex-start;
+}
+@media(max-width:640px){
+  .page-hero{padding:88px 16px 32px}
+}
+
+/* ── B: 首页 hero 按钮主次(只作用于 .hero,不波及子页面 CTA) ── */
+.hero .btn-group .btn-ghost{
+  background:rgba(0,200,255,.10);
+  border-color:rgba(0,200,255,.42);
+  color:#7deaff;
+  box-shadow:0 8px 24px rgba(0,200,255,.10);
+}
+.hero .btn-group .btn-ghost:hover{
+  background:rgba(0,200,255,.18);
+  border-color:rgba(0,200,255,.65);
+  color:#fff;
+}
+.hero .btn-group .btn-outline{
+  background:transparent;
+  border-color:transparent;
+  color:#8fa4bb;
+  padding-left:16px;
+  padding-right:16px;
+  box-shadow:none;
+}
+.hero .btn-group .btn-outline:hover{
+  background:transparent;
+  border-color:transparent;
+  color:#d3e0ec;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* ── C: hero 截图收敛,降边框亮度,不抢标题 ── */
+.hero-shot{flex:0 1 500px;max-width:500px}
+.hero-shot img{
+  border-color:rgba(0,200,255,.18);
+  box-shadow:0 0 0 1px rgba(0,200,255,.05),0 18px 50px rgba(0,0,0,.5),0 0 60px rgba(0,200,255,.10);
+}
+@media(max-width:900px){
+  .hero-shot{width:88%;max-width:440px}
+}
+
+/* ── D: 统计单位可读 + 配色统一为青 ── */
+.hero-stats .s .n::after{
+  font-size:.62em;
+  opacity:.55;
+  margin-left:2px;
+  vertical-align:baseline;
+}
+.hero-stats .s .n.gold{
+  color:#0cf;
+  text-shadow:0 0 20px rgba(0,200,255,.4),0 0 44px rgba(0,200,255,.15);
+}
+
+/* ── E: 导航右栏成组(brand 左 / 链接+主题+CTA 右) ── */
+nav{justify-content:flex-start}
+nav .nav-links{margin-left:auto}
+nav .theme-toggle{margin-left:12px}
+nav .nav-cta{margin-left:12px}
+@media(max-width:640px){
+  nav{justify-content:space-between}
+  nav .nav-links{margin-left:0}
+  nav .theme-toggle{margin-left:auto}
+  nav .nav-cta{margin-left:0}
+}
+/* ── F: page-hero 正下方首个 section 收口,消除首屏尾段空洞(cases/contact/pricing) ── */
+.page-hero + section{
+  padding-top:36px;
+  padding-bottom:48px;
+}
+@media(max-width:640px){
+  .page-hero + section{padding-top:24px;padding-bottom:32px}
+}
+
+/* ── G: 统计单位再提一档可读性(首页 hero + 案例页 cstat) ── */
+.hero-stats .s .n::after{
+  font-size:.7em;
+  opacity:.7;
+}
+.hero-stats .s .l{
+  color:#93a8bd;
+  letter-spacing:2px;
+}
+.cases-stats .cstat-n.gold{
+  color:#0cf;
+  text-shadow:0 0 20px rgba(0,200,255,.4),0 0 44px rgba(0,200,255,.15);
+}
+/* ── H: page-hero 紧邻 section 的 .section-inner 收口(enhance.css:853 曾给 120px 上下,造成首屏尾段大空洞) ── */
+@media(min-width:769px){
+  .page-hero + section .section-inner{
+    padding-top:24px !important;
+    padding-bottom:40px !important;
+  }
+}
+/* ── H2: 上面 H 被 enhance.css:853 的 (0,3,1) 特异性压过,这里提权确保生效 ── */
+@media(min-width:769px){
+  .page-hero.page-hero + section .section-inner{
+    padding-top:20px !important;
+    padding-bottom:36px !important;
+  }
+}
+/* ── I: 案例页统计条与案例网格之间的空白收口(内联 .page-hero style 需 !important) ── */
+.cases-section{padding-top:0 !important}
+.cases-section > .page-hero{padding:18px 24px 12px !important}
+.cases-stats{margin-bottom:8px !important}
+/* ── J: 移动端案例统计条横排(原 3 项竖排占满两屏) ── */
+@media(max-width:640px){
+  .cases-stats{
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:12px !important;
+  }
+  .cases-stats .cstat{padding:6px 2px}
+  .cases-stats .cstat-n{font-size:28px !important}
+  .cases-stats .cstat-l{font-size:11px !important;line-height:1.35}
+}
+
+/* ── K: 移动端面包屑与标题间距收紧 ── */
+@media(max-width:640px){
+  .page-hero{padding:76px 16px 26px}
+  .breadcrumb{padding:74px 16px 0}
+}
