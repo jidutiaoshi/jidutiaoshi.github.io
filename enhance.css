@@ -1856,3 +1856,299 @@ body > section,body > footer{position:relative;z-index:1}
 }
 [data-theme="light"] .hero-stats .s .l,
 [data-theme="light"] .cases-stats .cstat-l{color:#465a6e !important}
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-07 全站隐患修复（老板 m04431「修」批准）
+   P0-1 手机菜单无法关闭 / P0-2 工具卡右列被裁 / P0-3 浮动按钮重叠
+   P1-4 亮色主题对比度 / P2-8 preloader 无兜底
+   规则全部追加在 enhance.css 末尾 → 后加载，可压过 5 页内联样式
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── P0-1 手机菜单层级：nav 必须高于 #mobileMenu(150)，否则汉堡被整屏菜单盖住点不到 ── */
+@media (max-width:768px){
+  nav{z-index:160}
+  /* 菜单项整体下移，避开 56px 导航条 */
+  .mobile-menu{padding-top:64px}
+  /* 菜单内关闭按钮 */
+  .mm-close{
+    position:absolute;top:8px;right:12px;
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    background:none;border:none;cursor:pointer;
+    color:var(--text3);font-size:26px;line-height:1;
+    border-radius:50%;
+  }
+  .mm-close:hover{color:var(--heading)}
+}
+
+/* ── P0-2 工具卡：600px 下 .tool-name 的 nowrap 把 2 列网格撑破，右列被 body overflow 裁掉 ── */
+@media (max-width:600px){
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-name{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* ── P0-3 在线咨询浮标与回到顶部重叠：back-top 占 bottom 28–70，浮标高约 80 ── */
+.cs-float{bottom:88px !important}
+@media (max-width:768px){
+  /* 手机上 back-top 被提到 bottom:60px(46px 高) → 浮标必须抬到 120px 才不压住它 */
+  .cs-float{bottom:120px !important}
+}
+
+/* ── P2-8 preloader 硬兜底：3.4s 后无论脚本是否执行完都淡出（纯 CSS，禁用 JS 也生效） ── */
+@keyframes lcfPreHide{
+  to{opacity:0;visibility:hidden;pointer-events:none}
+}
+.preloader{animation:lcfPreHide 0s linear 3.4s forwards}
+
+/* ═══════════════════════════════════════════════════════════════════
+   P1-4 / P1-5 亮色主题对比度
+   html[data-theme="light"] 比 5 页内联的 [data-theme="light"] 高一级，
+   可同时压过 contact.html 那套异类变量（--bg:#f2f4f7 / --text2:#556070）
+   ═══════════════════════════════════════════════════════════════════ */
+html[data-theme="light"]{
+  --bg:#f5f6f8;
+  --text:#1a1f26;
+  --heading:#1a1f26;
+  --text2:#33445c;
+  --text3:#4a5a6e;
+  --text4:#5c6b7d;
+  --border2:rgba(0,0,0,.1);
+  --surface:rgba(0,0,0,.02);
+  --surface2:rgba(0,0,0,.01);
+}
+
+/* 导航 CTA */
+[data-theme="light"] .nav-cta{color:#0a6b92 !important}
+
+/* 三档价格与档位名（原 #7ab8d4 / #3cb8e0 / #0cf 在白底 1.9–2.3:1） */
+[data-theme="light"] .card .card-top .price{color:#0a6b92 !important}
+[data-theme="light"] .card .tier{color:#0a6b92 !important}
+[data-theme="light"] .card:nth-child(1) .card-top .price,
+[data-theme="light"] .card:nth-child(1) .tier{color:#3d6b80 !important}
+[data-theme="light"] .card:nth-child(2) .card-top .price,
+[data-theme="light"] .card:nth-child(2) .tier{color:#1a6f8e !important}
+[data-theme="light"] .plus{color:#7a5718 !important}
+[data-theme="light"] .extra{color:#3f3a33 !important;background:rgba(200,120,0,.05) !important;border-color:rgba(200,120,0,.16) !important}
+[data-theme="light"] .extra strong{color:#6f5c46 !important}
+[data-theme="light"] .extra-price{color:#8a5a10 !important}
+
+/* ULTRA 卡按钮：原来白字白底 1.00:1（完全看不见）→ 深青底 5.95:1 */
+[data-theme="light"] .card-btn a{
+  color:#3d5566 !important;
+  background:rgba(0,0,0,.035) !important;
+  border-color:rgba(0,0,0,.14) !important;
+}
+[data-theme="light"] .card-btn a:hover{
+  color:#123a52 !important;
+  background:rgba(0,0,0,.06) !important;
+  border-color:rgba(0,0,0,.22) !important;
+}
+[data-theme="light"] .card.featured .card-btn a{
+  background:linear-gradient(135deg,#0a6b92,#0a5f7a) !important;
+  border-color:#0a5f7a !important;
+  color:#fff !important;
+  box-shadow:0 6px 20px rgba(10,107,146,.28) !important;
+}
+[data-theme="light"] .card.featured .card-btn a:hover{
+  background:linear-gradient(135deg,#095e82,#08506a) !important;
+}
+
+/* 客户评价 */
+[data-theme="light"] .testimonial{background:rgba(0,0,0,.015) !important;border-color:rgba(0,0,0,.06) !important}
+[data-theme="light"] .q{color:#2a3040 !important}
+[data-theme="light"] .testimonial .q .g,
+[data-theme="light"] span.g{color:#196a42 !important}
+[data-theme="light"] .testimonial .a,
+[data-theme="light"] .testimonial .a span{color:#55657a !important}
+[data-theme="light"] .t-stars{color:#8a5f14 !important}
+
+/* FAQ 展开态：原来在浅底上仍铺 rgba(3,6,9,.78) 深色 → 改浅底深字 */
+[data-theme="light"] .faq-item.open p{
+  background:rgba(0,0,0,.045) !important;
+  color:#33445c !important;
+}
+[data-theme="light"] .faq-item p{color:#3f4f63 !important}
+[data-theme="light"] .faq-item h4::before,
+[data-theme="light"] .faq-item h3::before{color:#0a6b92 !important}
+
+/* trust 大数字（100+ / 600+ / 87%） */
+[data-theme="light"] .trust-item .big{color:#0a6b92 !important;text-shadow:none !important}
+[data-theme="light"] .trust-item .big.gold{color:#8a5a10 !important}
+[data-theme="light"] .trust-item .label{color:#4a5a6e !important}
+
+/* 页脚 */
+[data-theme="light"] footer .brand-domain{color:#0a6b92 !important}
+[data-theme="light"] .footer-social span,
+[data-theme="light"] footer .footer-social span{color:#4a5a6e !important}
+[data-theme="light"] .footer-tagline{color:#55657a !important}
+[data-theme="light"] .footer-copy{color:#55657a !important}
+[data-theme="light"] .footer-nav a{color:#3d5566 !important}
+/* contact.html 页脚写死的内联色 color:#2a3040（暗底 1.54:1） */
+[data-theme="light"] footer div[style*="color:#2a3040"]{color:#55657a !important}
+
+/* 更新日志 / 下载区（#8fa6b8 / #e8f4ff / #00C8FF 硬编码处） */
+[data-theme="light"] .release-notes h3{color:#0a6b92 !important;opacity:1 !important}
+[data-theme="light"] .release-notes li{color:#55657a !important}
+[data-theme="light"] .release-notes li b{color:#123a52 !important}
+[data-theme="light"] .download-box .dl-name span,
+[data-theme="light"] .download-box p,
+[data-theme="light"] .tool-point p,
+[data-theme="light"] .pain p,
+[data-theme="light"] .step-box p,
+[data-theme="light"] .tool-desc,
+[data-theme="light"] .feat-card p,
+[data-theme="light"] .prebuy-card p,
+[data-theme="light"] .case-strip-spec,
+[data-theme="light"] .version-badge,
+[data-theme="light"] .cs-label{color:#55657a !important}
+
+/* 内联 style="color:#0cf" 的强调文字（首页 section-sub 里的 30% 到 50%） */
+[data-theme="light"] .section-sub strong,
+[data-theme="light"] .hero-sub strong{color:#0a6b92 !important}
+[data-theme="light"] h3{color:#123a52 !important}
+
+/* 主按钮：原渐变最浅端 #00a8d8 上白字仅 4.19:1，整体压深到 ≥5.2:1 */
+[data-theme="light"] .btn-primary{
+  background:linear-gradient(135deg,#0072a8,#00628f,#006b9c,#0072a8) !important;
+  box-shadow:0 4px 24px rgba(0,90,140,.28),0 0 40px rgba(0,120,180,.10) !important;
+}
+[data-theme="light"] .btn-primary:hover{
+  background:linear-gradient(135deg,#00628f,#00577e,#005f8a,#00628f) !important;
+}
+/* hero 次级按钮（深色下是 #7deaff） */
+[data-theme="light"] .hero .btn-group .btn-ghost{
+  background:rgba(10,107,146,.08) !important;
+  border-color:rgba(10,107,146,.42) !important;
+  color:#0a5f7a !important;
+}
+[data-theme="light"] .hero .btn-group .btn-ghost:hover{
+  background:rgba(10,107,146,.14) !important;
+  border-color:rgba(10,107,146,.6) !important;
+  color:#083f52 !important;
+}
+[data-theme="light"] .hero .btn-group .btn-outline,
+[data-theme="light"] .btn-outline{color:#3d5566 !important}
+[data-theme="light"] .hero .btn-group .btn-outline:hover{color:#123a52 !important}
+
+/* 子页面 hero 小字 / 面包屑 / 统计 */
+[data-theme="light"] .hero-sub,
+[data-theme="light"] .page-hero p{color:#3f4f63 !important}
+[data-theme="light"] .bc-curr{color:#123a52 !important}
+[data-theme="light"] .bc-sep{color:#7a8899 !important}
+[data-theme="light"] .cstat-l{color:#4a5a6e !important}
+/* 404 大字 */
+[data-theme="light"] .nf-code,
+[data-theme="light"] .page-hero h1{color:#123a52 !important}
+
+/* 触摸设备：hover 不再粘滞（卡片微抬只在真 hover 设备生效） */
+@media (hover:none){
+  .card:hover,.price-card:hover,.tool-card:hover,.feat-card:hover,.prebuy-card:hover{
+    transform:none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   2026-12-07 亮色对比度 第二轮（第一轮验证后剩下的青色/浅色硬编码）
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 品牌点 / 页脚点 / 步骤序号 / 推荐角标 / 绿色对勾 / 卡片正文 —— 全是 #0cf #4ac890 #a8bccf */
+[data-theme="light"] span.dot,
+[data-theme="light"] .footer-dot,
+[data-theme="light"] .step-box .n,
+[data-theme="light"] .hero-stats .s .n.cyan,
+[data-theme="light"] .hero-stats .s .n.gold{color:#0a6b92 !important}
+[data-theme="light"] .ribbon{color:#0a5f7a !important;background:rgba(10,107,146,.12) !important}
+[data-theme="light"] .ok,
+[data-theme="light"] .card .card-body .ok{color:#196a42 !important}
+[data-theme="light"] .card .card-body{color:#4a5a6e !important}
+[data-theme="light"] .bc-sep{color:#4d5c70 !important}
+[data-theme="light"] .step-arrow{color:#5c6b7d !important}
+
+/* contact 页的图标与 QQ 号（--cyan 变量 + strong） */
+[data-theme="light"] .cc-icon,
+[data-theme="light"] .cs-btn,
+[data-theme="light"] .contact-card-new .cc-icon{color:#0a6b92 !important}
+[data-theme="light"] .contact-card-new strong,
+[data-theme="light"] .contact-card-new span:not(.cc-sub){color:#123a52 !important}
+[data-theme="light"] .contact-card-new h3,
+[data-theme="light"] .contact-card-new h2{color:#123a52 !important}
+
+/* 子页面 hero 小标题 / 面包屑 */
+[data-theme="light"] .bc-curr{color:#123a52 !important}
+
+/* 主按钮与下载区内的白字：背景是渐变/深底，字色保持白；这里只保证不误伤 */
+[data-theme="light"] .download-box{background:rgba(0,0,0,.035) !important;border-color:rgba(0,0,0,.1) !important}
+[data-theme="light"] .download-box .dl-name{color:#123a52 !important}
+[data-theme="light"] .download-box .dl-name span{color:#55657a !important}
+
+/* 优步：工具卡标题在亮色下也保持深色 */
+[data-theme="light"] .tool-name,
+[data-theme="light"] .tool-card h3{color:#123a52 !important}
+[data-theme="light"] .case-card h2,
+[data-theme="light"] .case-card-desc{color:#33445c !important}
+[data-theme="light"] .cd-n{color:#0a6b92 !important}
+[data-theme="light"] .cd-l{color:#4a5a6e !important}
+[data-theme="light"] .case-card-badge{color:#0a5f7a !important;background:rgba(10,107,146,.1) !important}
+[data-theme="light"] .cstat-n{color:#0a6b92 !important}
+
+/* ── 对比度第三轮：最后两类漏网 ── */
+
+/* 对比表绿勾（pricing .comp-table .yes，内联 #4ac890 在白底 1.95:1） */
+[data-theme="light"] .comp-table .yes,
+[data-theme="light"] .comp-table .ok{color:#196a42 !important}
+
+/* contact 页脚 .links span（抖音/公众号/QQ 三个 <span>，继承内联 #0cf → 1.75:1） */
+[data-theme="light"] footer .links span,
+[data-theme="light"] footer .links{color:#4a5a6e !important}
+
+/* 下载区白字按钮：底色是渐变，白色本身没问题；这里只兜底 .download-box 里的 brand 与 span */
+[data-theme="light"] .download-box .dl-name{color:#123a52 !important}
+
+/* ── 对比度第四轮：暗色主题残留（step 箭头 / 面包屑分隔符 / contact 页脚内联硬编码） ── */
+
+/* 暗色：步骤箭头原 #2a3a50 在 #030609 上 1.4:1 */
+html:not([data-theme="light"]) .step-arrow{color:#6a8aa5 !important}
+
+/* 暗色：面包屑 › 原 #2a3a50 → 1.76:1 */
+html:not([data-theme="light"]) .bc-sep{color:#6a7a90 !important}
+
+/* contact 页脚写死的内联色 color:#2a3040 —— 两个主题统一交给 --text3 */
+footer div[style*="color:#2a3040"]{color:var(--text3) !important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   图片占位（防 CLS）：压缩 HTML 里所有 <img> 都没有 width/height，
+   这里用 aspect-ratio 预留布局空间，加载前后不再跳动。
+   （遵守铁律：不动压缩 HTML，只加 CSS）
+   ═══════════════════════════════════════════════════════════════════ */
+img[src="/hero-shot.webp"]{aspect-ratio:1280/800}
+img[src="/qrcode-contact.png"]{aspect-ratio:600/1065}
+img[src="/qrcode-gongzhonghao.jpg"]{aspect-ratio:430/430}
+img[src="/case-shot-1.jpg"]{aspect-ratio:640/360}
+img[src="/case-shot-2.jpg"]{aspect-ratio:640/480}
+img[src="/case-thermal.jpg"]{aspect-ratio:400/192}
+img[src="/logo-nav.png"]{aspect-ratio:1/1}
+img[src="/jiduLOGO-80.png"]{aspect-ratio:1/1}
+
+/* 跳过导航（键盘用户）：由 enhance-fix.js 注入 .skip-nav */
+.skip-nav{
+  position:fixed;left:-9999px;top:0;z-index:10000;
+  padding:12px 20px;background:#0a6b92;color:#fff;
+  font-size:14px;font-weight:700;text-decoration:none;border-radius:0 0 10px 0;
+}
+.skip-nav:focus{left:0}
+
+/* ── 亮色：手机菜单里的「立即咨询」是内联白字 + 浅蓝渐变底（1.3:1 几乎看不见） ── */
+[data-theme="light"] .mobile-menu > a[style]{
+  background:linear-gradient(135deg,#0a6b92,#0a5f7a) !important;
+  border-color:#0a5f7a !important;
+  color:#fff !important;
+}
+/* 亮色：菜单里的主题按钮也有内联样式，统一压暗图标 */
+[data-theme="light"] .mobile-menu .theme-toggle{
+  background:rgba(10,107,146,.1) !important;
+  border-color:rgba(10,107,146,.3) !important;
+  color:#0a6b92 !important;
+}
+/* 亮色：nav-cta 是浅青底，字色已改深，这里保证底也够浅 */
+[data-theme="light"] .nav-cta{background:rgba(10,107,146,.1) !important;border-color:rgba(10,107,146,.3) !important}
+
+/* 亮色：hero 徽标底色偏浅、字偏青 → 提高对比 */
+[data-theme="light"] .hero-badge{color:#0a5f7a !important;border-color:rgba(10,107,146,.3) !important;background:rgba(10,107,146,.07) !important}
