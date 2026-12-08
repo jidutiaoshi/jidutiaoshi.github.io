@@ -2118,7 +2118,7 @@ footer div[style*="color:#2a3040"]{color:var(--text3) !important}
    这里用 aspect-ratio 预留布局空间，加载前后不再跳动。
    （遵守铁律：不动压缩 HTML，只加 CSS）
    ═══════════════════════════════════════════════════════════════════ */
-img[src="/hero-shot.webp"]{aspect-ratio:1280/800}
+img[src="/hero-shot.webp"]{aspect-ratio:1000/625}
 img[src="/qrcode-contact.png"]{aspect-ratio:600/1065}
 img[src="/qrcode-gongzhonghao.jpg"]{aspect-ratio:430/430}
 img[src="/case-shot-1.jpg"]{aspect-ratio:640/360}
