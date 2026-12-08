@@ -2152,3 +2152,817 @@ img[src="/jiduLOGO-80.png"]{aspect-ratio:1/1}
 
 /* 亮色：hero 徽标底色偏浅、字偏青 → 提高对比 */
 [data-theme="light"] .hero-badge{color:#0a5f7a !important;border-color:rgba(10,107,146,.3) !important;background:rgba(10,107,146,.07) !important}
+
+
+/* ===== POLISH BATCH 1-2 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 1 — Heading rhythm
+   h2 inherited body line-height 1.7 (54.4px for 32px text) while
+   h1 uses 1.15 -> two different typographic logics on one page.
+   Mobile h2 was still 32px (same as desktop) next to a 38.4px h1.
+   ══════════════════════════════════════════════════════════════ */
+h2{line-height:1.25 !important}
+@media (max-width:640px){
+  h2{font-size:26px !important;line-height:1.3 !important}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 2 — Grid + baseline alignment
+
+   2a. tools-grid: repeat(N,1fr) resolves to minmax(auto,1fr); the
+       auto minimum is pushed by nowrap card text, so the five
+       columns measured 143.6 / 168.6 / 150.6 / 153.6 / 143.6 px.
+       minmax(0,1fr) makes them equal.
+
+   2b. footer-inner was max-width:1100px while .section-inner is
+       960px -> footer sat 70px wider on each side.
+
+   2c. .section-sub had max-width:600px but no auto margins, so the
+       centred text sat inside a left-aligned box (72px left gap
+       vs 288px right gap).
+
+   2d. .divider: inline rule was `margin:18px auto 56px`; a later
+       `margin:16px 0 32px !important` killed the auto and pinned
+       the rule to the left edge.
+   ══════════════════════════════════════════════════════════════ */
+.tools-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+@media (max-width:900px){
+  .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+@media (max-width:600px){
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+
+.footer-inner{
+  max-width:960px !important;
+  padding-left:72px !important;
+  padding-right:72px !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:768px){
+  /* section: padding 16px + .section-inner padding 24px = 40px 内容基线；
+     footer 自身 padding 24px，故这里补 16px 让页脚文字与正文同一条左基线 */
+  .footer-inner{
+    padding-left:16px !important;
+    padding-right:16px !important;
+  }
+}
+
+.section-sub{
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
+
+.divider{
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+
+/* ===== POLISH BATCH 3-4 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 3 — Typography scale convergence
+
+   19 distinct font sizes were measured. Seven of them are
+   rem-math leftovers rather than design decisions; each is folded
+   onto the nearest rung of the ladder:
+     1.05rem 16.8px -> 16px   (.section-sub)
+     .85rem  13.6px -> 14px   (footer nav)
+     .8rem   12.8px -> 13px   (footer social)
+        19px        -> 20px   (.brand)
+        19px        -> 20px   (.step-box .n)
+        22px        -> 20px   (.step-arrow)
+        26px        -> 24px   (.tp-icon)
+   Entrance animation duration is also converged: .fade-up was
+   0.7s in enhance.css and 0.8s inline (two values for one motion).
+   ══════════════════════════════════════════════════════════════ */
+.section-sub{font-size:16px !important}
+.footer-nav a{font-size:14px !important}
+.footer-social{font-size:13px !important}
+.brand{font-size:20px !important}
+.step-box .n{font-size:20px !important}
+.step-arrow{font-size:20px !important}
+.tp-icon{font-size:24px !important}
+
+.fade-up{transition:opacity .6s var(--ease-out-expo),transform .6s var(--ease-spring) !important}
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 4 — Radius / border-alpha convergence
+
+   4a. Radius: 8 values coexisted. 14px is a near-duplicate of the
+       16px step and appears on only three card families; 999px is
+       a duplicate of the 99px pill.
+   4b. Cyan border alpha had 8 steps (0.10 / 0.12 / 0.14 / 0.18 /
+       0.20 / 0.25 / 0.28 / 0.30 / 0.42). Collapsed to the three
+       roles actually in use: 0.12 resting, 0.20 raised, 0.28 accent.
+   ══════════════════════════════════════════════════════════════ */
+.step-box{border-radius:16px !important}
+.tool-point{border-radius:16px !important}
+.cs-qr{border-radius:16px !important}
+.version-badge{border-radius:99px !important}
+
+.step-box .n{border-color:rgba(0,200,255,.12) !important}
+.t-game{border-color:rgba(0,200,255,.12) !important}
+.jd-ring{border-color:rgba(0,200,255,.12) !important}
+.download-box{border-color:rgba(0,200,255,.20) !important}
+.cs-btn{border-color:rgba(0,200,255,.28) !important}
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 4c — Secondary-text grey convergence (dark theme only)
+
+   Four near-identical blue-greys served the same role:
+     #c0c8d4 --text (174 uses) | #7084a0 dark --text4 (101)
+     #8fa6b8 hard-coded (34)   | #8898ac --text2 (32)
+   #8fa6b8 is folded into #8898ac: ~6.9:1 on #030609, unchanged
+   perceptually at 12–14px.
+   Scoped to the dark theme — the light theme has its own verified
+   contrast pass and must not be touched here.
+   ══════════════════════════════════════════════════════════════ */
+html:not([data-theme="light"]) .dl-name span,
+html:not([data-theme="light"]) .download-box p,
+html:not([data-theme="light"]) .tool-point p,
+html:not([data-theme="light"]) .pain p,
+html:not([data-theme="light"]) .step-box p,
+html:not([data-theme="light"]) .tool-desc,
+html:not([data-theme="light"]) .feat-card p,
+html:not([data-theme="light"]) .prebuy-card p,
+html:not([data-theme="light"]) .case-strip-spec,
+html:not([data-theme="light"]) .release-notes li,
+html:not([data-theme="light"]) .version-badge{
+  color:#8898ac !important;
+}
+
+
+/* ===== POLISH BATCH 5-6 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 5 — Last typography strays + motion convergence
+
+   Remaining off-ladder sizes after batch 3:
+     16.8px  .q / .q .g        (testimonial body)
+     17px    .story-content p
+     17px    .faq-item h3
+     17px    .contact-card-new h2
+     18px    .pain h3
+   All land on 16px (card/body headings) — the 15px testimonial
+   body stays where it is, it is a deliberate micro-step.
+   18px stays on .hero-sub and .dl-name, which are real steps.
+
+   Motion: 0.35s on .cs-btn was the only straggler next to the
+   0.3s interaction step.
+   ══════════════════════════════════════════════════════════════ */
+.q{font-size:16px !important}
+.q .g{font-size:16px !important}
+.story-content p{font-size:16px !important}
+.faq-item h3,.faq-item h4{font-size:16px !important}
+.contact-card-new h2{font-size:16px !important}
+.pain h3{font-size:16px !important}
+
+.cs-btn{transition-duration:.3s !important}
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 6 — Restore the "平台认可" trust section
+
+   enhance.css:1001 turned the whole section off with
+     .platform-grid{display:none!important}
+     section:has(.platform-grid){display:none!important}
+   The note claimed the content was duplicated in the footer, but
+   three of the four cards carry evidence that appears nowhere
+   else: 认证主播 · 600+ 帧实测视频 / QQ 社群 2000+ / 7天售后.
+   That is conversion material sitting in the DOM with display:none.
+   Restored; grid, cards, hover and responsive rules already exist
+   inline and are reused as-is.
+   ══════════════════════════════════════════════════════════════ */
+section:has(.platform-grid){display:block !important}
+.platform-grid{display:grid !important}
+
+/* 卡片图标原本是 emoji（三端三种画风），这里统一压成品牌青并降到 32px，
+   保证与 .feat-card / .tool-card 的图标尺寸同一档 */
+.platform-card .p-icon{
+  font-size:32px !important;
+  line-height:1 !important;
+  margin-bottom:14px !important;
+}
+.platform-card .p-name{
+  font-size:15px !important;
+  line-height:1.4 !important;
+  margin-bottom:8px !important;
+}
+.platform-card .p-desc{
+  font-size:13px !important;
+  line-height:1.6 !important;
+  color:var(--text3) !important;
+}
+
+
+/* ===== POLISH BATCH 7 ===== */
+/* 0.35s 是过渡时长里最后一个孤儿值（.policy-card ×5，包邮政策卡）→ 归到 0.3s 交互步 */
+.policy-card{transition-duration:.3s !important}
+
+
+/* ===== POLISH BATCH 8 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 8 — Section label centering (real layout bug)
+
+   .section-label is display:inline-flex. Its own text-align:center
+   only centres the text inside the box; the box itself is an inline
+   -level element placed at the start of the line box, and the
+   containing .section-inner has text-align:start.
+
+   Measured on the 11 labels: every one sat at left=312 inside a
+   parent spanning 240..1200, while the h2 right underneath was
+   perfectly centred (gapL = gapR = 72). The flanking dashes and the
+   4px letter-spacing are drawn for a centred label, so this reads
+   as "the label is stuck to the left margin".
+
+   width:fit-content + auto margins centres the box without
+   changing how the dashes are generated.
+   ══════════════════════════════════════════════════════════════ */
+/* inline-flex 的 auto 外边距会解析成 0，这里改成块级 flex 盒
+   + fit-content，自动外边距才真正居中；::before/::after 那两根
+   刻度线仍由原有规则生成，不受影响 */
+.section-label{
+  display:flex;
+  width:-moz-fit-content;
+  width:fit-content;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+
+/* ===== POLISH BATCH 9 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 9 — Platform cards on phone + emoji icon set
+
+   9a. At 390px the grid fell into the ≤400px branch and went
+       single-column: four full-width cards, ~1.2 screens of
+       scrolling for four short lines of text. Two columns fit —
+       the description wraps to 2 lines at 12px and the card stays
+       under 170px tall.
+
+   9b. The four icons were emoji (film clapper / speech bubble /
+       satellite dish / shield). Emoji render in each platform's
+       own colour font — full-colour clapper, flat white bubble,
+       red shield — at three different optical weights. Next to a
+       monochrome cyan instrument panel they read as pasted-in
+       stickers rather than part of the system.
+
+       Replaced with one stroke set: 1.6px, cyan, 32px, circular
+       caps, matching the radius language of the rest of the UI.
+       The emoji stays in the DOM (screen readers still read it and
+       it still copies out); font-size:0 collapses it visually and
+       the ::before box takes its place.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:400px){
+  .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+  .platform-card{padding:22px 12px !important}
+  .platform-card .p-name{font-size:14px !important}
+  .platform-card .p-desc{font-size:12px !important;line-height:1.5 !important}
+}
+
+.platform-card .p-icon{
+  font-size:0 !important;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  height:32px;
+  margin-bottom:14px !important;
+}
+.platform-card .p-icon::before{
+  content:'';
+  width:32px;height:32px;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.92;
+}
+
+/* 卡1 抖音 — 显示器 + 播放三角 */
+.platform-card:nth-child(1) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ccff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='14' rx='2'/%3E%3Cpath d='M8 22h8M12 18v4'/%3E%3Cpath d='M10 8.5l4.5 2.5L10 13.5z' fill='%2300ccff' stroke='none'/%3E%3C/svg%3E");
+}
+/* 卡2 QQ 社群 — 双对话气泡 */
+.platform-card:nth-child(2) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ccff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1v3l3.5-3H15a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z'/%3E%3Cpath d='M9 4v-.5A2.5 2.5 0 0 1 11.5 1h6A2.5 2.5 0 0 1 20 3.5V10a2 2 0 0 1-2 2h-1'/%3E%3C/svg%3E");
+}
+/* 卡3 公众号 — 广播信号 */
+.platform-card:nth-child(3) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ccff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4'/%3E%3Cpath d='M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2'/%3E%3C/svg%3E");
+}
+/* 卡4 7天售后 — 盾牌 + 对勾 */
+.platform-card:nth-child(4) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ccff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z'/%3E%3Cpath d='M8.5 11.5l2.5 2.5 4.5-4.5'/%3E%3C/svg%3E");
+}
+
+/* 亮色主题：青色在浅底上太浅，整套图标压深到 #0a6b92 */
+[data-theme="light"] .platform-card:nth-child(1) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6b92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='14' rx='2'/%3E%3Cpath d='M8 22h8M12 18v4'/%3E%3Cpath d='M10 8.5l4.5 2.5L10 13.5z' fill='%230a6b92' stroke='none'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .platform-card:nth-child(2) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6b92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1v3l3.5-3H15a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z'/%3E%3Cpath d='M9 4v-.5A2.5 2.5 0 0 1 11.5 1h6A2.5 2.5 0 0 1 20 3.5V10a2 2 0 0 1-2 2h-1'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .platform-card:nth-child(3) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6b92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4'/%3E%3Cpath d='M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .platform-card:nth-child(4) .p-icon::before{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6b92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z'/%3E%3Cpath d='M8.5 11.5l2.5 2.5 4.5-4.5'/%3E%3C/svg%3E");
+}
+
+
+/* ===== POLISH BATCH 10 ===== */
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 10
+
+   10a. FAQ 折叠项（真 bug）
+
+   `.faq-item h3` 是 display:flex + justify-content:space-between，
+   而 `::before`（"Q  " 前缀）和 `::after`（"+" / "−"）在 flex 容器
+   里各自成为一个 flex 项，中间的文本节点成为第三个匿名 flex 项。
+   space-between 于是把三样东西摊到整行：Q 贴左、问题文字被推到
+   水平正中、"+" 贴右。
+
+   实测（/pricing，1440 宽，.faq-group 700px）：
+     h3 宽 700，问题文字左边缘落在 605 —— 页面正中间。
+   三条 FAQ 全部如此，读起来像「Q　　　　问题　　　　+」。
+
+   修法：不加新元素，把 ::after 的右侧空间交给 margin-left:auto，
+   容器改 flex-start。Q → 问题文字 → 弹性留白 → +，一条基线。
+   ══════════════════════════════════════════════════════════════ */
+.faq-item h3,
+.faq-item h4{
+  justify-content:flex-start !important;
+  gap:0;
+}
+.faq-item h3::after,
+.faq-item h4::after{
+  margin-left:auto !important;
+  padding-left:16px;
+}
+/* ::before 的 "Q  " 里那两个空格在 flex 下会被折叠掉，改用 margin */
+.faq-item h3::before,
+.faq-item h4::before{
+  margin-right:10px;
+  flex:0 0 auto;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   10b. 页脚联系方式图标容器
+
+   原来三个 emoji（手机 / 卫星天线 / 企鹅）在 13px 下渲染成三套
+   不同画风、不同色相的小色块，和整站单色仪表盘语言不搭。
+
+   实际替换由 enhance-fix.js 完成：JS 把开头的 emoji 摘掉、插入一个
+   <i class="fi"> 承载 SVG，文字原样保留（读屏、复制、QQ 号点击复制
+   都不受影响）。CSS 只负责图标盒子的尺寸与颜色。
+   ══════════════════════════════════════════════════════════════ */
+.footer-social > span{
+  display:flex !important;
+  align-items:center;
+  gap:9px;
+}
+.footer-social > span > .fi{
+  width:15px;height:15px;
+  flex:0 0 15px;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.7;
+}
+.footer-social > span > .fi-1,footer .links > span > .fi-1{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898ac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='3'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E");
+}
+.footer-social > span > .fi-2,footer .links > span > .fi-2{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898ac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6'/%3E%3C/svg%3E");
+}
+.footer-social > span > .fi-3,footer .links > span > .fi-3{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238898ac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20'/%3E%3Ccircle cx='10' cy='7' r='3.5'/%3E%3Cpath d='M21 20v-1.5a4 4 0 0 0-3-3.87M16 3.6a3.5 3.5 0 0 1 0 6.8'/%3E%3C/svg%3E");
+}
+/* 亮色主题下图标换成深灰蓝 */
+[data-theme="light"] .footer-social > span > .fi-1,[data-theme="light"] footer .links > span > .fi-1{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5a6e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='3'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .footer-social > span > .fi-2,[data-theme="light"] footer .links > span > .fi-2{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5a6e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Cpath d='M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .footer-social > span > .fi-3,[data-theme="light"] footer .links > span > .fi-3{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5a6e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20'/%3E%3Ccircle cx='10' cy='7' r='3.5'/%3E%3Cpath d='M21 20v-1.5a4 4 0 0 0-3-3.87M16 3.6a3.5 3.5 0 0 1 0 6.8'/%3E%3C/svg%3E");
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 11 — 页脚的信息层级反了
+
+   DOM 顺序是：nav → social → brand → tagline → copy。
+   grid 按顺序铺进两列，于是变成了：
+
+     第1行  [ 首页 服务套餐 客户案例 联系我 ]   [ 抖音 / 公众号 / QQ群 ]
+     第2行  JiduOS.
+     第3行  100+项电竞级优化 · …
+     第4行  © 2026 极度调试 · jiduos.cn
+
+   站名排在四个导航链接下面 —— 读者先看到「首页 服务套餐」才看到
+   「JiduOS.」，页脚的识别块被导航压住了。右侧第二列下面还空着一大块。
+
+   改成经典的两栏：左栏是身份块（站名 → 一句话 → 版权），
+   右栏是导航块（菜单 → 社交）。用显式网格定位，不动 DOM。
+   ══════════════════════════════════════════════════════════════ */
+.footer-inner{
+  display:grid !important;
+  grid-template-columns:1fr auto !important;
+  align-items:start;
+  column-gap:64px;
+  row-gap:0;
+}
+.footer-brand{
+  grid-column:1 !important;
+  grid-row:1 !important;
+  align-self:end;
+  margin-bottom:10px !important;
+}
+.footer-tagline{
+  grid-column:1 !important;
+  grid-row:2 !important;
+  margin-bottom:6px !important;
+}
+.footer-copy{
+  grid-column:1 !important;
+  grid-row:3 !important;
+  margin-top:14px !important;
+}
+.footer-nav{
+  grid-column:2 !important;
+  grid-row:1 !important;
+  justify-content:flex-end !important;
+  margin-bottom:18px !important;
+}
+.footer-social{
+  grid-column:2 !important;
+  grid-row:2 / span 2 !important;
+  justify-content:flex-start !important;
+  align-items:flex-start;
+  margin-bottom:0 !important;
+}
+
+/* 手机上导航与社交都靠左，顺序：站名 → 一句话 → 菜单 → 社交 → 版权 */
+@media (max-width:768px){
+  .footer-inner{
+    display:flex !important;
+    flex-direction:column;
+    gap:0 !important;
+    align-items:flex-start;
+  }
+  .footer-brand{order:1;margin-bottom:8px !important}
+  .footer-tagline{order:2;margin-bottom:20px !important}
+  .footer-nav{order:3;justify-content:flex-start !important;margin-bottom:18px !important;flex-wrap:wrap;gap:20px 24px !important}
+  .footer-social{order:4;margin-bottom:0 !important}
+  .footer-copy{order:5;margin-top:22px !important}
+}
+
+/* 页脚图标与文字基线对齐（图标是 15px 方块，13px 字，直接 center 会偏上） */
+.footer-social > span > .fi{margin-top:1px}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 12 — 页脚两处收口
+
+   ① 手机上站名跑到右边去了：批次 11 给 .footer-brand 写了
+      align-self:end，在 flex-direction:column 的容器里「end」指的是
+      交叉轴（水平方向）→ 靠右。手机断点必须显式改回 flex-start。
+
+   ② 社交行的图标把整行拆成了 flex 项：批次 10b 用
+      .footer-social > span{display:flex} 装图标，于是 span 里的
+      「QQ群 」文字、两个 QQ 号 span、「（满员加2群 」文字全变成
+      并列的 flex 项，在手机窄屏上被挤成竖排 + 数字虚线跨行。
+      改成图标绝对定位、文本正常内联流动，长句自然折行。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ① 手机端站名归位 */
+@media (max-width:768px){
+  .footer-brand{align-self:flex-start !important}
+}
+
+/* ② 社交行回归文本流，图标绝对定位 */
+.footer-social > span{
+  display:block !important;
+  position:relative;
+  padding-left:24px;
+  line-height:1.65;
+}
+.footer-social > span > .fi{
+  position:absolute;
+  left:0;
+  top:0.25em;
+  width:15px;
+  height:15px;
+  margin-top:0 !important;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.7;
+}
+/* QQ 号 span（utils.js 生成的复制热区）在文本流里正常内联 */
+.footer-social > span > span{
+  white-space:nowrap;
+  border-bottom:1px dashed currentColor;
+}
+
+/* 桌面上社交行右列宽度有限，长句别把右列撑破 */
+@media (min-width:769px){
+  .footer-social{max-width:340px}
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 13 — 页脚右缘让出浮动按钮的位置
+
+   手机上滚动到页面最底部时，footer 的内容被动固定在右侧的
+   「在线咨询」气泡（y≈619–692）与「回到顶部」（y≈706–752）压住：
+   实测 cs-float 矩形 [311,619,361,692] 盖住了页脚导航的「联系我」，
+   社交行末尾的 QQ 群号也伸进了同一块横向区间。
+   页脚是最后一屏，滚到底就再也没法把它们挪开了 —— 所以直接把
+   页脚文字的可用宽度收窄到浮动按钮左侧，彻底避开。
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  .footer-inner{
+    padding-right:56px !important;
+  }
+}
+@media (max-width:380px){
+  .footer-inner{
+    padding-right:50px !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 14 — 手机页脚导航别掉行
+
+   批次 13 为了让开浮动按钮把右缘收了 56px，四个导航项就差几像素
+   放不下，「联系我」被挤到第二行单独站着。把项间距从 24 收到 16，
+   四项回到一行。
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  .footer-nav{gap:16px !important}
+  .footer-nav a{padding-left:0 !important;padding-right:0 !important}
+}
+@media (max-width:360px){
+  .footer-nav{gap:12px !important}
+  .footer-nav a{font-size:13px !important}
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 16 — 复制热区（utils.js 重构后的配套样式）
+
+   utils.js 原来靠内联 style 给 QQ 号上样式，且嵌套成两层 span。
+   改成统一 .qq-copy 类后，样式收到这里；同时补上键盘可达的焦点样式
+   （旧实现只有 click + hover，Tab 到不了）。
+   ══════════════════════════════════════════════════════════════ */
+.qq-copy{
+  cursor:pointer;
+  color:var(--cyan);
+  border-bottom:1px dashed currentColor;
+  transition:color .2s;
+  outline-offset:2px;
+  border-radius:2px;
+}
+.qq-copy:hover,
+.qq-copy:focus-visible{color:#fff}
+.qq-copy.is-copied{color:#4ac890;border-bottom-color:transparent}
+[data-theme="light"] .qq-copy{color:#0a6b92}
+[data-theme="light"] .qq-copy:hover,
+[data-theme="light"] .qq-copy:focus-visible{color:#06384d}
+[data-theme="light"] .qq-copy.is-copied{color:#196a42}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 17 — 复制热区的青色被页脚配色规则压掉了
+
+   批次 16 给 .qq-copy 上了 var(--cyan)，但页脚那几条
+   「[data-theme=light] .footer-social span{color:#4a5a6e !important}」
+   带 !important，直接把热区的青色盖掉 —— 于是可点击的 QQ 号看起来
+   和旁边的普通文字一模一样，用户根本不知道能点。
+   这里把热区色的优先级提上来。
+   ══════════════════════════════════════════════════════════════ */
+.qq-copy,
+.footer-social .qq-copy,
+footer .links .qq-copy{color:var(--cyan) !important}
+.qq-copy:hover,
+.qq-copy:focus-visible,
+.footer-social .qq-copy:hover,
+footer .links .qq-copy:hover{color:#fff !important}
+.qq-copy.is-copied,
+.footer-social .qq-copy.is-copied{color:#4ac890 !important}
+
+html[data-theme="light"] .qq-copy,
+html[data-theme="light"] .footer-social .qq-copy,
+html[data-theme="light"] footer .links .qq-copy{color:#0a6b92 !important}
+html[data-theme="light"] .qq-copy:hover,
+html[data-theme="light"] .qq-copy:focus-visible,
+html[data-theme="light"] .footer-social .qq-copy:hover{color:#06384d !important}
+html[data-theme="light"] .qq-copy.is-copied,
+html[data-theme="light"] .footer-social .qq-copy.is-copied{color:#196a42 !important}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 18 — 联系页页脚也用同一套线条图标
+
+   联系页的页脚是 <div class="links"><span>📱…</span>…</div>，
+   结构跟另外四页的 .footer-social 不同，所以批次 10b/12 的图标规则
+   没吃到它 —— 截图里那三条还是原生 emoji。
+   enhance-fix.js 里的选择器已经扩到 footer .links > span，
+   这里把对应的图标定位补齐，让五页页脚视觉统一。
+   ══════════════════════════════════════════════════════════════ */
+footer .links > span{
+  position:relative;
+  padding-left:24px;
+  line-height:1.65;
+}
+footer .links > span > .fi{
+  position:absolute;
+  left:0;
+  top:0.25em;
+  width:15px;
+  height:15px;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.7;
+}
+/* 联系页 .links 是横排 flex，图标占位后行距别太挤 */
+@media (min-width:769px){
+  footer .links{gap:20px 32px !important}
+}
+@media (max-width:768px){
+  footer .links{
+    flex-direction:column;
+    align-items:center;
+    gap:10px !important;
+  }
+  footer .links > span{padding-left:22px}
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 19 — 联系页页脚改成和其他四页同一套两栏
+
+   现状：另外四页是「左栏站名/标语/版权 + 右栏导航/社交」的 960px
+   两栏结构，联系页却是整块居中的三行（联系方式 / jiduos.cn / 版本）。
+   同一站翻页时页脚突然换风格。
+
+   这里不动 DOM，直接用 grid 重排 footer 的三个块，并让左右两侧
+   的起始 x 与另外四页对齐（其他页 .footer-inner 是 max-width:960
+   加 72px 内边距，所以文字左缘在 50vw-408px）。
+
+   手机保持单列居中。
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width:769px){
+  footer:has(.links){
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:start;
+    column-gap:64px;
+    text-align:left;
+    padding-left:max(24px, calc(50vw - 408px)) !important;
+    padding-right:max(24px, calc(50vw - 408px)) !important;
+  }
+  footer:has(.links) > .links{
+    grid-column:2;
+    grid-row:1 / span 2;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:8px !important;
+    margin:0 !important;
+  }
+  footer:has(.links) > .brand-domain{
+    grid-column:1;
+    grid-row:1;
+    margin:0 !important;
+    align-self:start;
+    font-size:1.5rem !important;
+    letter-spacing:-0.01em !important;
+  }
+  footer:has(.links) > div[style]{
+    grid-column:1;
+    grid-row:2;
+    margin-top:10px !important;
+    align-self:start;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 20 — 联系页手机页脚：躲开浮动按钮 + 图标对齐
+
+   批次 19 之后手机上的联系页页脚还是居中的，右边被「在线咨询」
+   气泡和「回到顶部」压住（实测量到 QQ 号第二段直接被盖）。
+   这里跟另外四页保持一致：内容靠左、右缘让出 56px，
+   三行联系方式的图标也就自然排在同一条竖线上。
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  footer:has(.links){
+    text-align:left;
+    padding-left:24px !important;
+    padding-right:56px !important;
+    box-sizing:border-box;
+  }
+  footer:has(.links) > .links{
+    align-items:flex-start !important;
+    text-align:left;
+  }
+  footer:has(.links) > .brand-domain,
+  footer:has(.links) > div[style]{
+    text-align:left;
+  }
+}
+@media (max-width:380px){
+  footer:has(.links){
+    padding-right:50px !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 21 — 联系页手机页脚右缘再让 6px
+
+   批次 20 把右缘让到 56px 之后，文字已经不再压在「在线咨询」气泡下面，
+   但最右一行（JiduOS v2.0.6 · …）的最后一个字还擦着「回到顶部」的圆边
+   （实测圆左缘 315、文字右缘 319，约 4px 落在圆里）。
+   再让到 62px / 窄屏 64px，文字右缘退到圆外 2px，彻底干净。
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  footer:has(.links){
+    padding-right:62px !important;
+  }
+}
+@media (max-width:380px){
+  footer:has(.links){
+    padding-right:64px !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 22 — 亮色主题手机端「预购卡」被内联规则撑成 4 列
+
+   实测：375px 亮色下 `.prebuy-grid` 计算出
+   `grid-template-columns: 89.19px 88.92px 91.44px 91.44px`，
+   四张卡横向排开、右缘到 447px（视口只有 375）→ 第三、四张卡被裁掉。
+
+   根因：五个 HTML 里都有一句亮色强覆盖
+   `[data-theme="light"] .prebuy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}`
+   它的选择器权重（0,2,0）高于内联响应式断点
+   `@media(max-width:768px){.prebuy-grid{grid-template-columns:repeat(2,1fr)}}`（0,1,0），
+   于是断点在亮色下被压掉，永远保持 4 列。
+   暗色没有这句，所以暗色一直正常（1 列）。
+
+   修法：在同样的断点上补一条权重更高的亮色规则，把列数还给响应式。
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:768px){
+  [data-theme="light"] .prebuy-grid{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:16px !important;
+  }
+}
+@media (max-width:500px){
+  [data-theme="light"] .prebuy-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   POLISH BATCH 23 — 「售前须知」四张卡在暗色下坍成一列
+
+   实测发现：五个页面里 `.prebuy-grid` **只有**亮色那一条带 display，
+   即 `[data-theme="light"] .prebuy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}`。
+   基础规则里根本没有 `display:grid`，于是：
+
+   · 亮色 → grid，四列并排（正常）
+   · 暗色 → 计算值 `display:block`、`grid-template-columns:none`
+     → 四张卡各自占满 960px 宽，纵向堆成一条长龙
+
+   暗色是默认主题，所以大多数访客看到的「下单前，先看清楚」是四张
+   又宽又扁的横条，一屏只能看一张，远不如四列。
+
+   修法：把 display 与列数放回基础类，断点也用同样的媒体查询补齐，
+   让两套主题共用一套栅格。这里统一用 !important，是因为内联里那条
+   亮色规则带 `[data-theme]` 前缀（权重 0,2,0），普通类压不过它。
+   ══════════════════════════════════════════════════════════════ */
+.prebuy-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+}
+@media (max-width:768px){
+  .prebuy-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width:500px){
+  .prebuy-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}

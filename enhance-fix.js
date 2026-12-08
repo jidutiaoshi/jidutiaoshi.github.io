@@ -69,6 +69,32 @@
     else if (mq.addListener) mq.addListener(onWide);
   }
 
+  /* ── 页脚联系方式的 emoji → 统一线条图标 ──
+     只摘掉文本开头那个 emoji 字符，其余文字（含 utils.js 后面会包成
+     <span> 的 QQ 号）原样保留。跑在 utils.js 之前/之后都安全：这里只
+     处理「第一个非空文本节点」，不重建子节点顺序。 */
+  (function () {
+    /* 四页用 .footer-social > span，联系页用 footer .links > span —— 两套都处理 */
+    var spans = document.querySelectorAll('.footer-social > span, footer .links > span');
+    if (!spans.length) return;
+    var EMOJI = /^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{20E3}]+\s*/u;
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      if (s.querySelector('.fi')) continue;
+      var tn = null;
+      for (var k = 0; k < s.childNodes.length; k++) {
+        var n = s.childNodes[k];
+        if (n.nodeType === 3 && /\S/.test(n.textContent)) { tn = n; break; }
+      }
+      if (!tn) continue;
+      tn.textContent = tn.textContent.replace(EMOJI, '');
+      var ic = document.createElement('i');
+      ic.className = 'fi fi-' + (i + 1);
+      ic.setAttribute('aria-hidden', 'true');
+      s.insertBefore(ic, s.firstChild);
+    }
+  })();
+
   /* ── 键盘跳转链接（无障碍）：Tab 第一下就能跳过导航直达正文 ── */
   (function () {
     if (document.querySelector('.skip-nav')) return;
