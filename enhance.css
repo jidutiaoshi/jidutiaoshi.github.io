@@ -3044,3 +3044,14 @@ footer .links > span > .fi{
 @media(max-width:768px){
   .footer-nav{gap:16px}
 }
+
+/* ════════════════════════════════════════════════════════════════
+   POLISH BATCH 25 — 修 img width/height 属性导致的拉伸
+   HTML 里补了 width/height 属性后，属性作为 presentational hint
+   会变成 CSS height（如 hero-shot 的 625px），而 .hero-shot img 只写了
+   width:100% 没写 height:auto → 1000x625 被画成 500x625（高度翻倍、发虚）。
+   用 :where() 零特异性兜底 height:auto，让所有显式写了 height 的规则
+   （nav .brand img、.case-card-img img 等）仍然优先。
+   ════════════════════════════════════════════════════════════════ */
+:where(img[width][height]){height:auto}
+
