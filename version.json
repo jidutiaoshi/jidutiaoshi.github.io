@@ -1,5 +1,5 @@
 {
   "version": "2.0.8",
   "url": "https://wwbmd.lanzout.com/in7nG441ngti",
-  "notes": "修复开机输入法失效（移除禁用触控键盘/手写优化项） · 新增 MSI 中断优化 · 网卡节能/唤醒开关 · 内存 XMP 检测引导 · Resizable BAR / SAM 检测引导"
+  "notes": "修复启动项开关会改坏系统批准记录的问题（0x04↔0x05） · 风险分级对齐同行（安全 / 中等 / 高风险）"
 }
