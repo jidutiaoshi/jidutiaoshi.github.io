@@ -2966,3 +2966,58 @@ footer .links > span > .fi{
     grid-template-columns:minmax(0,1fr) !important;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   P0 文案：运行环境与风险说明（2026-12-16）
+   新段落在 index / pricing 使用 .env-grid / .env-card / .env-note，
+   令牌沿用页面内联 :root 定义的 --surface / --border / --text3 / --heading。
+   ══════════════════════════════════════════════════════════════ */
+.env-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:22px;
+}
+.env-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px 20px;
+  transition:border-color .3s,transform .3s;
+}
+.env-card:hover{
+  border-color:rgba(0,200,255,.18);
+  transform:translateY(-3px);
+}
+.env-card h3{
+  color:var(--heading);
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.env-card p{
+  color:var(--text3);
+  font-size:13px;
+  line-height:1.8;
+}
+.env-note{
+  margin:0 auto;
+  max-width:780px;
+  text-align:center;
+  color:var(--text3);
+  font-size:13px;
+  line-height:1.9;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 20px;
+}
+[data-theme="light"] .env-card{
+  background:rgba(0,0,0,.015);
+  border-color:rgba(0,0,0,.06);
+}
+[data-theme="light"] .env-note{
+  background:rgba(0,0,0,.015);
+  border-color:rgba(0,0,0,.06);
+}
