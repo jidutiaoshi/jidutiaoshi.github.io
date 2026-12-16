@@ -3270,3 +3270,40 @@ body:has(> .hero) > section:nth-of-type(9) .prebuy-card:hover{
   .hero-stats .s{padding:0 18px}
   .section-label{letter-spacing:2px !important}
 }
+
+/* ════════════════════════════════════════════════════════════════
+   VISUAL V4 — 浅色板块「面板化」：浅色纹理背景 + 圆角，四周露出
+   深色流体背景，消除「一半有背景一半没有」的断裂感（2026-12-16）
+   ════════════════════════════════════════════════════════════════ */
+body:has(> .hero) > section:nth-of-type(4),
+body:has(> .hero) > section:nth-of-type(7),
+body:has(> .hero) > section:nth-of-type(9){
+  margin:14px 12px !important;
+  border-radius:32px !important;
+  overflow:hidden !important;
+  background-color:#f4f7fb !important;
+  background-image:
+    radial-gradient(900px 480px at 8% 0%, rgba(0,150,235,.13), transparent 70%),
+    radial-gradient(900px 480px at 92% 100%, rgba(0,190,255,.11), transparent 70%),
+    radial-gradient(rgba(10,25,45,.085) 1px, transparent 1.2px) !important;
+  background-size:auto,auto,26px 26px !important;
+  background-repeat:no-repeat,no-repeat,repeat !important;
+  background-position:0 0,0 0,0 0 !important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 26px 70px rgba(0,0,0,.35) !important;
+}
+body:has(> .hero) > section:nth-of-type(4) .testimonial,
+body:has(> .hero) > section:nth-of-type(7) .feat-card,
+body:has(> .hero) > section:nth-of-type(9) .prebuy-card{
+  background:linear-gradient(180deg,#fff 0%,#f3faff 100%) !important;
+  border:1px solid rgba(10,70,110,.10) !important;
+  box-shadow:0 14px 36px rgba(10,40,80,.08) !important;
+}
+@media(max-width:768px){
+  body:has(> .hero) > section:nth-of-type(4),
+  body:has(> .hero) > section:nth-of-type(7),
+  body:has(> .hero) > section:nth-of-type(9){
+    margin:10px 8px !important;
+    border-radius:22px !important;
+    background-size:auto,auto,22px 22px !important;
+  }
+}
