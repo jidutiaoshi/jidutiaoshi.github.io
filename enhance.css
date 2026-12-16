@@ -3202,55 +3202,6 @@ h2{
 /* hero 截图（圆角 + 光晕） */
 .hero-shot img{border-radius:22px !important}
 
-/* 6. 黑白分区（首页：评价 / 六维能力 / 售前须知 三个板块转浅色） */
-body:has(> .hero) > section:nth-of-type(4),
-body:has(> .hero) > section:nth-of-type(7),
-body:has(> .hero) > section:nth-of-type(9){
-  --bg:#f5f7fa;--bg2:#fff;--surface:#fff;--surface2:#fff;
-  --border:rgba(10,20,35,.08);--border2:rgba(10,20,35,.14);
-  --text:#243044;--text2:#4a5568;--text3:#51607a;--text4:#6b7a90;
-  --heading:#0a0f18;--heading2:#101826;
-  background:#f5f7fa !important;color:#243044 !important;
-}
-body:has(> .hero) > section:nth-of-type(4) .section-label,
-body:has(> .hero) > section:nth-of-type(7) .section-label,
-body:has(> .hero) > section:nth-of-type(9) .section-label{
-  color:#0a6b92 !important;border-color:rgba(10,107,146,.25) !important;background:rgba(10,107,146,.05) !important;
-}
-body:has(> .hero) > section:nth-of-type(4) .hl,
-body:has(> .hero) > section:nth-of-type(7) .hl,
-body:has(> .hero) > section:nth-of-type(9) .hl{color:#087ea4 !important}
-body:has(> .hero) > section:nth-of-type(4) .divider,
-body:has(> .hero) > section:nth-of-type(7) .divider,
-body:has(> .hero) > section:nth-of-type(9) .divider{
-  background:linear-gradient(90deg,transparent,#0a8fc0,transparent) !important;
-}
-body:has(> .hero) > section:nth-of-type(4) .testimonial,
-body:has(> .hero) > section:nth-of-type(7) .feat-card,
-body:has(> .hero) > section:nth-of-type(9) .prebuy-card{
-  background:#fff !important;border:1px solid rgba(10,20,35,.08) !important;
-  box-shadow:0 10px 30px rgba(10,20,35,.05) !important;
-}
-body:has(> .hero) > section:nth-of-type(4) .testimonial .q{color:#2a3548 !important}
-body:has(> .hero) > section:nth-of-type(4) .testimonial .a,
-body:has(> .hero) > section:nth-of-type(4) .testimonial .a span{color:#5a6a80 !important}
-body:has(> .hero) > section:nth-of-type(4) .testimonial .q .g{color:#0a7a4a !important}
-body:has(> .hero) > section:nth-of-type(4) .t-stars{color:#b8860b !important}
-body:has(> .hero) > section:nth-of-type(4) .t-game{
-  color:#0a6b92 !important;background:rgba(10,107,146,.07) !important;border-color:rgba(10,107,146,.18) !important;
-}
-body:has(> .hero) > section:nth-of-type(4) .t-plan{
-  color:#8a6a1f !important;background:rgba(212,168,64,.13) !important;border-color:rgba(212,168,64,.28) !important;
-}
-body:has(> .hero) > section:nth-of-type(7) .feat-card h3,
-body:has(> .hero) > section:nth-of-type(9) .prebuy-card h3{color:#0a0f18 !important}
-body:has(> .hero) > section:nth-of-type(7) .feat-card p,
-body:has(> .hero) > section:nth-of-type(9) .prebuy-card p{color:#4a586e !important}
-body:has(> .hero) > section:nth-of-type(7) .feat-card:hover,
-body:has(> .hero) > section:nth-of-type(9) .prebuy-card:hover{
-  transform:translateY(-4px) !important;box-shadow:0 18px 44px rgba(10,20,35,.12) !important;
-}
-
 /* 7. 动效 */
 @keyframes v3rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -3272,38 +3223,34 @@ body:has(> .hero) > section:nth-of-type(9) .prebuy-card:hover{
 }
 
 /* ════════════════════════════════════════════════════════════════
-   VISUAL V4 — 浅色板块「面板化」：浅色纹理背景 + 圆角，四周露出
-   深色流体背景，消除「一半有背景一半没有」的断裂感（2026-12-16）
+   VISUAL V5 — 三个板块回深色（保留流体背景），浅色卡片做对比
+   （2026-12-16 老板决定：不要浅色板块，用浅色卡片）
    ════════════════════════════════════════════════════════════════ */
-body:has(> .hero) > section:nth-of-type(4),
-body:has(> .hero) > section:nth-of-type(7),
-body:has(> .hero) > section:nth-of-type(9){
-  margin:14px 12px !important;
-  border-radius:32px !important;
-  overflow:hidden !important;
-  background-color:#f4f7fb !important;
-  background-image:
-    radial-gradient(900px 480px at 8% 0%, rgba(0,150,235,.13), transparent 70%),
-    radial-gradient(900px 480px at 92% 100%, rgba(0,190,255,.11), transparent 70%),
-    radial-gradient(rgba(10,25,45,.085) 1px, transparent 1.2px) !important;
-  background-size:auto,auto,26px 26px !important;
-  background-repeat:no-repeat,no-repeat,repeat !important;
-  background-position:0 0,0 0,0 0 !important;
-  box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 26px 70px rgba(0,0,0,.35) !important;
-}
 body:has(> .hero) > section:nth-of-type(4) .testimonial,
 body:has(> .hero) > section:nth-of-type(7) .feat-card,
 body:has(> .hero) > section:nth-of-type(9) .prebuy-card{
-  background:linear-gradient(180deg,#fff 0%,#f3faff 100%) !important;
-  border:1px solid rgba(10,70,110,.10) !important;
-  box-shadow:0 14px 36px rgba(10,40,80,.08) !important;
+  background:linear-gradient(180deg,#ffffff 0%,#eef7fd 100%) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  color:#243044 !important;
+  box-shadow:0 18px 50px rgba(0,0,0,.42),0 0 0 1px rgba(0,140,200,.12) !important;
 }
-@media(max-width:768px){
-  body:has(> .hero) > section:nth-of-type(4),
-  body:has(> .hero) > section:nth-of-type(7),
-  body:has(> .hero) > section:nth-of-type(9){
-    margin:10px 8px !important;
-    border-radius:22px !important;
-    background-size:auto,auto,22px 22px !important;
-  }
+body:has(> .hero) > section:nth-of-type(7) .feat-card:hover,
+body:has(> .hero) > section:nth-of-type(9) .prebuy-card:hover{
+  border-color:rgba(0,180,240,.5) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(0,170,230,.3) !important;
 }
+body:has(> .hero) > section:nth-of-type(4) .testimonial .q{color:#2a3548 !important}
+body:has(> .hero) > section:nth-of-type(4) .testimonial .q .g{color:#0a7a4a !important}
+body:has(> .hero) > section:nth-of-type(4) .testimonial .a{color:#4a5a70 !important}
+body:has(> .hero) > section:nth-of-type(4) .testimonial .a span:not(.t-game):not(.t-plan){color:#5a6a80 !important}
+body:has(> .hero) > section:nth-of-type(4) .t-stars{color:#b8860b !important}
+body:has(> .hero) > section:nth-of-type(4) .t-game{
+  color:#0a6b92 !important;background:rgba(10,107,146,.07) !important;border-color:rgba(10,107,146,.18) !important;
+}
+body:has(> .hero) > section:nth-of-type(4) .t-plan{
+  color:#8a6a1f !important;background:rgba(212,168,64,.14) !important;border-color:rgba(212,168,64,.32) !important;
+}
+body:has(> .hero) > section:nth-of-type(7) .feat-card h3,
+body:has(> .hero) > section:nth-of-type(9) .prebuy-card h3{color:#0a0f18 !important}
+body:has(> .hero) > section:nth-of-type(7) .feat-card p,
+body:has(> .hero) > section:nth-of-type(9) .prebuy-card p{color:#4a586e !important}
