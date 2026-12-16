@@ -3021,3 +3021,26 @@ footer .links > span > .fi{
   background:rgba(0,0,0,.015);
   border-color:rgba(0,0,0,.06);
 }
+
+
+/* ════════════════════════════════════════════════════════════════
+   POLISH BATCH 24 — 触控热区补齐（审计 smallTargets）
+
+   尺寸实测：页脚导航链接仅 24px 高、QQ 号复制热区 17px 高，
+   都低于 44px 触控下限。用 padding 扩热区 + 等量负 margin 抵消，
+   行高不变。只放容可点区域，不改视觉排布。
+   ════════════════════════════════════════════════════════════════ */
+.footer-nav a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
+}
+.qq-copy{
+  display:inline-block;
+  padding:12px 0;
+  margin:-12px 0;
+}
+@media(max-width:768px){
+  .footer-nav{gap:16px}
+}

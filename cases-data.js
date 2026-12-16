@@ -135,9 +135,11 @@ const CASES = [
 (function renderCases() {
   const grid = document.querySelector('.cases-grid');
   if (!grid || typeof CASES === 'undefined' || !CASES.length) return;
+  var imgDims = { '/case-shot-1.jpg': [640, 360], '/case-shot-2.jpg': [640, 480], '/case-thermal.jpg': [400, 192] };
   grid.innerHTML = CASES.map(function (c) {
+    var d = imgDims[c.img] || [640, 360];
     var img = c.img
-      ? '<div class="case-card-img"><img loading="lazy" decoding="async" src="' + c.img + '" alt="案例截图"></div>'
+      ? '<div class="case-card-img"><img loading="lazy" decoding="async" src="' + c.img + '" alt="案例截图" width="' + d[0] + '" height="' + d[1] + '"></div>'
       : '';
     var badge = '<div class="case-card-badge ' + c.badgeClass + '" data-date="' + c.date + '">' + c.badge + '</div>';
     var specs = c.specs.map(function (s) { return '<span>' + s + '</span>'; }).join('');
